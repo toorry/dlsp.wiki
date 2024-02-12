@@ -4,17 +4,19 @@
 
 - /sys [’reboot’] -
 - /sys [’shutdown’] -
+- /sys [’ping’] -
+- /sys [’find’] -
 
 #### Audio Hardware
 
 - /sys ['driver', 'list'] -
-- /sys ['driver'. {name}]
-- /sys ['deviceList'] -
+- /sys ['driver', {name}] -
+- /sys ['device', 'list'] -
+- /sys ['device', {name}] -
+- /sys ['rate', {Number}] -
 
+#### Audio Server
 
-
-- /sys [’ping’] -
-- /sys [’find’] -
 - /sys [’server’, ‘start’] -
 - /sys [’server’, ‘stop’] -
 - /sys [’server’, ‘config’] -
