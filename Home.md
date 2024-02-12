@@ -1,2 +1,3 @@
 Welcome to the dlsp wiki!
-[OSC Reference]
+
+[OSC Reference](https://github.com/toorry/dlsp/wiki/OSC-Reference)
