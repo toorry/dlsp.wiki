@@ -20,4 +20,3 @@
 - /sys [’server’, ‘start’] -
 - /sys [’server’, ‘stop’] -
 - /sys [’server’, ‘config’] -
-- /sys [’server’, ‘start’, ‘config’] -
