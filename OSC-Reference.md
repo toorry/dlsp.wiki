@@ -22,22 +22,29 @@
 - /sys [’server’, ‘config’] -
 
 #### Volume Meters Control
-- **/vu
-[ ‘clean’ ]**
+- **/vu [ ‘clean’ ]**  
 Clear all meters saved to transmit and do not send anything.
-**[ ’rate’, N ]**
+- **/vu [ ’rate’, N ]**  
 N - Meters transmit rate (float or integer); 0.1 - 10 times per sec., 1 - one time per sec.
-****[ ‘packMaxSize’, N ]****
+- **/vu [ ‘packMaxSize’, N ]**  
 N - Maximum size of values array while transmitting; integer.
-****[ ‘type’, ‘all’ ]**** - Transmit all buses from all channels of selected type.
-  ‘type’:
-  src - SOURCE channels,
-  in - INPUT channel,
-  mix - MIX channel,
-  point - POINT channel,
-  field - FIELD channels,
-  space - SPACE channels,
-  out - OUTPUT channel
+- **/vu [ ‘type’, ‘all’ ]**  
+Transmit all buses from all channels of selected type.  
+‘type’:
+   -
+src - SOURCE channels,
+   -
+in - INPUT channel,
+   -
+mix - MIX channel,
+   -
+point - POINT channel,
+  -
+field - FIELD channels,
+  -
+space - SPACE channels,
+  -
+out - OUTPUT channel
 ******************************************[ ‘type’, ‘none’ ]****************************************** - Do not transmit any of buses from channels of selected type.
   The same ‘type’ values as before.
 ****************************[ ‘type’, ‘type2’, (N,) ‘all’ ]**************************** - Transmit ‘type2’ bus of every ‘type’ channel.
