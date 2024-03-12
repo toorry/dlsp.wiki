@@ -121,7 +121,7 @@ When deactivated (OFF), server does not calculate sound on this channel, so you 
 
 #### Input Channel Gate
 
-- **/ch ['i', 'gt'('gate'), 'on', N, State ]**  
+- **/ch ['i', 'gt', 'on', N, State ]**  
 **Set Input channel Gate ON / OFF.**  
     - N - channel number.
     - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
@@ -131,29 +131,129 @@ When deactivated (OFF), server does not calculate sound on this channel, so you 
     - N - channel number.
     - Treshold - input channel gate treshold (0..1); 0 = -inf, 0.25 = -12 dB, 1 = 0 dB.  
 
-- **/ch ['i', 'gn'('gain'), N, Ratio ]**  
+- **/ch ['i', 'gt', 'rt', N, Ratio ]**  
 **Set Input channel Gate Ratio.**  
     - N - channel number.
-    - Ratio - input channel gate ratio (>=1.0).  
+    - Ratio - input channel gate ratio (float; >=1.0).  
 
-- **/ch ['i', 'gn'('gain'), N, Attack ]**  
+- **/ch ['i', 'gt', 'at', N, Attack ]**  
 **Set Input channel Gate Attack.**  
     - N - channel number.
     - Attack - input channel gate attack (seconds; float).  
 
-- **/ch ['i', 'gn'('gain'), N, Release ]**  
+- **/ch ['i', 'gt', 'rl', N, Release ]**  
 **Set Input channel Gate Release.**  
     - N - channel number.
     - Release - input channel gate release (seconds; float).  
 
-- **/ch ['i', 'gn'('gain'), N, Dry/Wet ]**  
+- **/ch ['i', 'gt', 'dw', N, Dry/Wet ]**  
 **Set Input channel Gate Dry/Wet.**  
     - N - channel number.
     - Dry/Wet - input channel gate dry/wet ratio (0..1); 0 - 100% dry, 1 - 100% wet.  
 
-#### Input Channe EQ
+#### Input Channel EQ
 
 - **/ch ['i', 'eq', 'on', N, State ]**  
 **Set Input channel EQ ON / OFF.**  
     - N - channel number.
     - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'dw', N, Dry/Wet ]**  
+**Set Input channel EQ Dry/Wet.**  
+    - N - channel number.
+    - Dry/Wet - input channel eq dry/wet ratio (0..1); 0 - 100% dry, 1 - 100% wet.  
+
+##### Input Channel EQ LowCut
+
+- **/ch ['i', 'eq', 'lc', 'on', N, State ]**  
+**Set Input channel EQ LowCut ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'lc', 'fr', N, Freq ]**  
+**Set Input channel EQ LowCut Frequency.**  
+    - N - channel number.
+    - Freq - input channel eq lowcut frequency (Hz; integer).  
+
+##### Input Channel EQ HiCut
+
+- **/ch ['i', 'eq', 'hc', 'on', N, State ]**  
+**Set Input channel EQ HiCut ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'hc', 'fr', N, Freq ]**  
+**Set Input channel EQ HiCut Frequency.**  
+    - N - channel number.
+    - Freq - input channel eq lowcut frequency (Hz; integer).  
+
+##### Input Channel EQ LowShelf
+
+- **/ch ['i', 'eq', 'ls', 'on', N, State ]**  
+**Set Input channel EQ LowShelf ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'ls', 'fr', N, Freq ]**  
+**Set Input channel EQ LowShelf Frequency.**  
+    - N - channel number.
+    - Freq - frequency (Hz; integer).  
+
+- **/ch ['i', 'eq', 'ls', 'q', N, Q ]**  
+**Set Input channel EQ LowShelf Quality Factor.**  
+    - N - channel number.
+    - Q - quality factor (float).  
+
+- **/ch ['i', 'eq', 'ls', 'gn', N, Gain ]**  
+**Set Input channel EQ LowShelf Gain.**  
+    - N - channel number.
+    - Gain - amplification (float).  
+
+##### Input Channel EQ HiShelf
+
+- **/ch ['i', 'eq', 'hs', 'on', N, State ]**  
+**Set Input channel EQ HiShelf ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'hs', 'fr', N, Freq ]**  
+**Set Input channel EQ HiShelf Frequency.**  
+    - N - channel number.
+    - Freq - frequency (Hz; integer).  
+
+- **/ch ['i', 'eq', 'hs', 'q', N, Q ]**  
+**Set Input channel EQ HiShelf Quality Factor.**  
+    - N - channel number.
+    - Q - quality factor (float).  
+
+- **/ch ['i', 'eq', 'hs', 'gn', N, Gain ]**  
+**Set Input channel EQ HiShelf Gain.**  
+    - N - channel number.
+    - Gain - amplification (float).  
+
+##### Input Channel EQ Bands
+
+- **/ch ['i', 'eq', 'b', 'on', N, bN, State ]**  
+**Set Input channel EQ Band ON / OFF.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'b', 'fr', N, bN, Freq ]**  
+**Set Input channel EQ Band Frequency.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - Freq - frequency (Hz; integer).  
+
+- **/ch ['i', 'eq', 'b', 'q', N, bN, Q ]**  
+**Set Input channel EQ LowShelf Quality Factor.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - Q - quality factor (float).  
+
+- **/ch ['i', 'eq', 'b', 'gn', N, bN, Gain ]**  
+**Set Input channel EQ LowShelf Gain.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - Gain - amplification (float).  
+
