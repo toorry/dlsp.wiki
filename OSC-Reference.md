@@ -49,12 +49,10 @@ Stop transmitting *‘type2’* bus of *‘type’* channel N.
 
 ### Volume Meters Data Messages
 
-- **/v [ 's', type', 'type2', (N2), N, Volume ]**  
-A single 'type2' bus of 'type' channel *N* *Volume*.
-- **/v [ 'r', type', 'type2', (N2), First, Last, [Volumes] ]**  
-A *[Volumes] array that represents a range of *'type2'* buses of 'type'* channels from *First* number to *Last* number.
-- **/v [ 'a', type', 'type2', (N2), [N], [Volumes] ]**  
-A *[Volumes]* array of *'type2'* buses of *'type'* channels whose numbers are contained in the *[N]* array at the corresponding positions.  
+- **/v { 's', 'type', 'type2', (N2), N, Volume }**  
+A single channel.
+- **/v { 'a', [ {'type', 'type2', (N2), N} ], [Volumes] }**  
+An array of channels.  
 
 ### Bus Types for Volume Meters Commands
 

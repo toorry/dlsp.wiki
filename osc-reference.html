@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <h1>System Commands</h1>
+
+        <h2>System</h2>
+        
+        <ul>
+            <li>/sys { ’reboot’ }</li>
+            <li>/sys { ’shutdown’ }</li>
+            <li>/sys { ’ping’ }</li>
+            <li>/sys { ’find’ }</li>
+        </ul>
+
+        <h2>Audio Hardware</h2>
+
+        <ul>
+            <li>/sys { 'driver', 'list' }</li>
+            <li>/sys { 'driver', {name} }</li>
+            <li>/sys { 'device', 'list' }</li>
+            <li>/sys { 'device', {name} }</li>
+            <li>/sys { 'rate', {Number} }</li>
+        </ul>
+
+        <h2>Audio Server</h2>
+
+        <ul>
+            <li>/sys { ’server’, ‘start’ }</li>
+            <li>/sys { ’server’, ‘stop’ }</li>
+            <li>/sys { ’server’, ‘config’ }</li>
+        </ul>
+
+        <h1>Mixer Control Commands</h1>
+
+        <h2>Volume Meters</h2>
+
+        <h3>Volume Meters Control</h3>
+
+        <ul>
+            <li><b>/v { ‘clean’ }</b><br>  
+            Clear all meters saved to transmit and do not send anything.</li>
+
+            <li><b>/v { ’rate’, N }</b><br>
+            N - Meters transmit rate (float or integer); 0.1 - 10 times per sec., 1 - one time per sec.</li>
+
+            <li><b>/v { ‘packMaxSize’, N }</b><br>
+            N - Maximum size of values array while transmitting; integer.</li>
+
+            <li><b>/v { 'all', ‘type’ }</b><br>
+            Transmit all buses from all channels of selected type.</li>
+
+            <li><b>/v { 'none', ‘type’ }</b><br>
+            Do not transmit any of buses from channels of selected type.</li>
+
+            <li><b>/v { 'all', ‘type’, ‘type2’, (N2) }</b><br>
+            Transmit *‘type2’* bus of every *‘type’* channel.</li>
+
+            <li><b>- **/v { 'none', ‘type’, ‘type2’, (N2) }</b><br>
+            Do not transmit any of *‘type2’* buses of every *‘type’* channel.</li>
+
+            <li><b>/v { 'start', ‘type’, N, ‘type2’, (N2) }</b><br>  
+            Transmit *‘type2’* bus of *‘type’* channel N.</li>
+
+            <li><b>/v { 'stop', ’type’, N, ‘type2’, (N2) }</b><br>
+            Stop transmitting *‘type2’* bus of *‘type’* channel N.</li>
+        </ul>
+
+        <h3>Volume Meters Data Messages</h3>
+
+        <ul>
+            <li><b>/v { 'type', 'type2', (N2), N, Volume }</b><br>
+            A single channel.</li>
+
+            <li><b>/v { [ { 'type', 'type2' } ], [ { (N2), N, Volume } ] }</b><br>
+            An array of channels.  </li>
+        </ul>
+
+        <h3>Bus Types for Volume Meters Commands</h3>
+
+        <p>'type':</p>
+
+        <ul>
+            <li>s(src) - SOURCE channels,</li>
+            <li>i(in) - INPUT channel,</li>
+            <li>m(mix) - MIX channel,</li>
+            <li>p(point) - POINT channel,</li>
+            <li>f(field) - FIELD channels,</li>
+            <li>s(space) - SPACE channels,</li>
+            <li>o(out) - OUTPUT channel</li>
+        </ul>
+        <p>‘type2’:</p>
+        
+        <ul>
+            <li>in - Input bus</li>
+            <li>gn(gain) - Gain bus (INPUT channel only)</li>
+            <li>gt(gate) - Gate bus (INPUT channel only)</li>
+            <li>eq - EQ bus (INPUT and MIX channels)</li>
+            <li>cp(comp) - Compressor bus (INPUT and MIX channels)</li>
+            <li>is(ins) - Insert bus (INPUT and MIX channels)</li>
+            <li>lt(limit) - Limiter bus (INPUT and MIX channels)</li>
+            <li>ms(mixSnds) - all MIX Send buses (INPUT channel only)</li>
+            <li>md(mixSnd), N2 - MIX Send bus N (INPUT channel only)</li>
+            <li>ps(pointSnds) - all POINT Send buses (INPUT and MIX channels)</li>
+            <li>pd(pointSnd), N2 - POINT Send bus N (INPUT and MIX channels)</li>
+            <li>os(outSnds) - all OUTPUT Send buses (INPUT, MIX and POINT channels)</li>
+            <li>od(outSnd), N2 - OUTPUT Send bus N (INPUT, MIX and POINT channels)</li>
+            <li>fs(fields) - all Field Pan buses (POINT channel only)</li>
+            <li>fd(field), N2 - Field Pan bus N (POINT channel only)</li>
+            <li>ss(spaces) - all Space Pan buses (POINT channel only)</li>
+            <li>sc(space), N2 - Space Pan bus N (POINT channel only)</li>
+            <li>ls(slots) - all Ambisonic Transformer slots buses (FIELD and SPACE channels)</li>
+            <li>lt(slot), N2 - Ambisonic Transformer slot N bus (FIELD and SPACE channels)</li>
+            <li>nf(nfc) - Near Field Control bus (DECODER channels only)</li>
+            <li>op(outPre) - PreFader Out bus (INPUT and MIX channels)</li>
+            <li>ot(out) - Out bus</li>
+        </ul>
+
+        <h2>Channel Control</h2>
+
+        <h3>General</h3>
+
+- **/ch ['type', 'on'('active'), N, State ]**  
+**Activate / Deactivate channel.**  
+When activated (ON), server calculates sound on this channel (you can see volume levels on UI) and sends it forward.  
+When deactivated (OFF), server does not calculate sound on this channel, so you can free system resources if you do not need this channel.  
+    - N - channel number.  
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+- **/ch ['type', 'm'('mute'), N, Mute ]**  
+**Mute / Unmute channel.**
+    - N - channel number.  
+    - Mute - channel mute status (0,1); 1 - muted, 0 - active.  
+- **/ch ['type', 'v'('volume'), N, Volume ]**  
+**Set channel Volume.**  
+    - N - channel number
+    - Volume - channel sound volume (0..1); 0 = -inf, 0.25 = 0 dB, 1 = +12 dB.
+
+### Input Channel
+
+#### Input Channel Gain
+
+- **/ch ['i', 'gn'('gain'), N, Gain ]**  
+**Set Input channel Gain.**  
+    - N - channel number.
+    - Gain - input channel gain (0..1); 0 = -50 dB, 0.5 = 0 dB, 1 = +50 dB.  
+
+#### Input Channel Gate
+
+- **/ch ['i', 'gt', 'on', N, State ]**  
+**Set Input channel Gate ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'gt', 'tr', N, Treshold ]**  
+**Set Input channel Gate Treshold.**  
+    - N - channel number.
+    - Treshold - input channel gate treshold (0..1); 0 = -inf, 0.25 = -12 dB, 1 = 0 dB.  
+
+- **/ch ['i', 'gt', 'rt', N, Ratio ]**  
+**Set Input channel Gate Ratio.**  
+    - N - channel number.
+    - Ratio - input channel gate ratio (float; >=1.0).  
+
+- **/ch ['i', 'gt', 'at', N, Attack ]**  
+**Set Input channel Gate Attack.**  
+    - N - channel number.
+    - Attack - input channel gate attack (seconds; float).  
+
+- **/ch ['i', 'gt', 'rl', N, Release ]**  
+**Set Input channel Gate Release.**  
+    - N - channel number.
+    - Release - input channel gate release (seconds; float).  
+
+- **/ch ['i', 'gt', 'dw', N, Dry/Wet ]**  
+**Set Input channel Gate Dry/Wet.**  
+    - N - channel number.
+    - Dry/Wet - input channel gate dry/wet ratio (0..1); 0 - 100% dry, 1 - 100% wet.  
+
+#### Input Channel EQ
+
+- **/ch ['i', 'eq', 'on', N, State ]**  
+**Set Input channel EQ ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'dw', N, Dry/Wet ]**  
+**Set Input channel EQ Dry/Wet.**  
+    - N - channel number.
+    - Dry/Wet - input channel eq dry/wet ratio (0..1); 0 - 100% dry, 1 - 100% wet.  
+
+##### Input Channel EQ LowCut
+
+- **/ch ['i', 'eq', 'lc', 'on', N, State ]**  
+**Set Input channel EQ LowCut ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'lc', 'fr', N, Freq ]**  
+**Set Input channel EQ LowCut Frequency.**  
+    - N - channel number.
+    - Freq - input channel eq lowcut frequency (Hz; integer).  
+
+##### Input Channel EQ HiCut
+
+- **/ch ['i', 'eq', 'hc', 'on', N, State ]**  
+**Set Input channel EQ HiCut ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'hc', 'fr', N, Freq ]**  
+**Set Input channel EQ HiCut Frequency.**  
+    - N - channel number.
+    - Freq - input channel eq lowcut frequency (Hz; integer).  
+
+##### Input Channel EQ LowShelf
+
+- **/ch ['i', 'eq', 'ls', 'on', N, State ]**  
+**Set Input channel EQ LowShelf ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'ls', 'fr', N, Freq ]**  
+**Set Input channel EQ LowShelf Frequency.**  
+    - N - channel number.
+    - Freq - frequency (Hz; integer).  
+
+- **/ch ['i', 'eq', 'ls', 'q', N, Q ]**  
+**Set Input channel EQ LowShelf Quality Factor.**  
+    - N - channel number.
+    - Q - quality factor (float).  
+
+- **/ch ['i', 'eq', 'ls', 'gn', N, Gain ]**  
+**Set Input channel EQ LowShelf Gain.**  
+    - N - channel number.
+    - Gain - amplification (float).  
+
+##### Input Channel EQ HiShelf
+
+- **/ch ['i', 'eq', 'hs', 'on', N, State ]**  
+**Set Input channel EQ HiShelf ON / OFF.**  
+    - N - channel number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'hs', 'fr', N, Freq ]**  
+**Set Input channel EQ HiShelf Frequency.**  
+    - N - channel number.
+    - Freq - frequency (Hz; integer).  
+
+- **/ch ['i', 'eq', 'hs', 'q', N, Q ]**  
+**Set Input channel EQ HiShelf Quality Factor.**  
+    - N - channel number.
+    - Q - quality factor (float).  
+
+- **/ch ['i', 'eq', 'hs', 'gn', N, Gain ]**  
+**Set Input channel EQ HiShelf Gain.**  
+    - N - channel number.
+    - Gain - amplification (float).  
+
+##### Input Channel EQ Bands
+
+- **/ch ['i', 'eq', 'b', 'on', N, bN, State ]**  
+**Set Input channel EQ Band ON / OFF.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - State (0,1); 1 - ON (Activated), 0 - OFF (Deactivated).  
+
+- **/ch ['i', 'eq', 'b', 'fr', N, bN, Freq ]**  
+**Set Input channel EQ Band Frequency.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - Freq - frequency (Hz; integer).  
+
+- **/ch ['i', 'eq', 'b', 'q', N, bN, Q ]**  
+**Set Input channel EQ LowShelf Quality Factor.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - Q - quality factor (float).  
+
+- **/ch ['i', 'eq', 'b', 'gn', N, bN, Gain ]**  
+**Set Input channel EQ LowShelf Gain.**  
+    - N - channel number.
+    - bN - EQ band number.
+    - Gain - amplification (float).  
+    </body>
+</html>
