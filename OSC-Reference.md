@@ -27,33 +27,33 @@
 
 ### Volume Meters Control
 
-- **/vu [ ‘clean’ ]**  
+- **/v [ ‘clean’ ]**  
 Clear all meters saved to transmit and do not send anything.
-- **/vu [ ’rate’, N ]**  
+- **/v [ ’rate’, N ]**  
 N - Meters transmit rate (float or integer); 0.1 - 10 times per sec., 1 - one time per sec.
-- **/vu [ ‘packMaxSize’, N ]**  
+- **/v [ ‘packMaxSize’, N ]**  
 N - Maximum size of values array while transmitting; integer.
-- **/vu [ 'all', ‘type’]**  
+- **/v [ 'all', ‘type’]**  
 Transmit all buses from all channels of selected type.  
-- **/vu ['none', ‘type’ ]**  
+- **/v ['none', ‘type’ ]**  
 Do not transmit any of buses from channels of selected type.  
 The same ‘type’ values as before.
-- **/vu [ 'all', ‘type’, ‘type2’, (N2) ]**  
+- **/v [ 'all', ‘type’, ‘type2’, (N2) ]**  
 Transmit *‘type2’* bus of every *‘type’* channel.  
-- **/vu [ 'none', ‘type’, ‘type2’, (N2) ]**  
+- **/v [ 'none', ‘type’, ‘type2’, (N2) ]**  
 Do not transmit any of *‘type2’* buses of every *‘type’* channel.
-- **/vu [ 'start', ‘type’, N, ‘type2’, (N2) ]**  
+- **/v [ 'start', ‘type’, N, ‘type2’, (N2) ]**  
 Transmit *‘type2’* bus of *‘type’* channel N.  
-- **/vu [ 'stop', ’type’, N, ‘type2’, (N2) ]**  
+- **/v [ 'stop', ’type’, N, ‘type2’, (N2) ]**  
 Stop transmitting *‘type2’* bus of *‘type’* channel N.
 
 ### Volume Meters Data Messages
 
-- **/vd [ 's', type', 'type2', (N2), N, Volume ]**  
+- **/v [ 's', type', 'type2', (N2), N, Volume ]**  
 A single 'type2' bus of 'type' channel *N* *Volume*.
-- **/vd [ 'r', type', 'type2', (N2), First, Last, [Volumes] ]**  
+- **/v [ 'r', type', 'type2', (N2), First, Last, [Volumes] ]**  
 A *[Volumes] array that represents a range of *'type2'* buses of 'type'* channels from *First* number to *Last* number.
-- **/vd [ 'a', type', 'type2', (N2), [N], [Volumes] ]**  
+- **/v [ 'a', type', 'type2', (N2), [N], [Volumes] ]**  
 A *[Volumes]* array of *'type2'* buses of *'type'* channels whose numbers are contained in the *[N]* array at the corresponding positions.  
 
 ### Bus Types for Volume Meters Commands
