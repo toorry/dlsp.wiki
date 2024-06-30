@@ -49,9 +49,9 @@ Stop transmitting *‘type2’* bus of *‘type’* channel N.
 
 ### Volume Meters Data Messages
 
-- **/v { 's', 'type', 'type2', (N2), N, Volume }**  
+- **/v { 'type', 'type2', (N2), N, Volume }**  
 A single channel.
-- **/v { 'a', [ {'type', 'type2', (N2), N} ], [Volumes] }**  
+- **/v { [ {'type', 'type2' } ], [ { (N2), N, Volume } ] }**  
 An array of channels.  
 
 ### Bus Types for Volume Meters Commands
