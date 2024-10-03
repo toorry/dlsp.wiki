@@ -70,6 +70,7 @@ An array of channels.
 - gn(gain) - Gain bus (INPUT channel only)  
 - gt(gate) - Gate bus (INPUT channel only)  
 - eq - EQ bus (INPUT and MIX channels)  
+- dq - Dynamic EQ bus(INPUT and MIX channels)
 - cp(comp) - Compressor bus (INPUT and MIX channels)  
 - is(ins) - Insert bus (INPUT and MIX channels)  
 - lt(limit) - Limiter bus (INPUT and MIX channels)  
